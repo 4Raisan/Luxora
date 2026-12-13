@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { build } from 'vite'
 import { accountPaths, publicPages, siteOrigin } from '../src/siteRoutes.mjs'
+import { structuredDataByPath } from '../src/structuredData.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
@@ -34,10 +35,14 @@ try {
     if (!/<h1[\s>]/.test(content)) {
       throw new Error(`Prerendered page ${path} has no main heading`)
     }
+    const structuredData = structuredDataByPath[path]
+    const schema = structuredData
+      ? `\n    <script type="application/ld+json">${JSON.stringify(structuredData).replaceAll('<', '\\u003c')}</script>`
+      : ''
     const html = template
       .replace('<title>Luxora</title>', () => `<title>${escapeMarkup(title)}</title>`)
       .replace('<!-- page-metadata -->', () =>
-        `<meta name="description" content="${escapeMarkup(description)}">\n    <link rel="canonical" href="${siteOrigin}${path}">`)
+        `<meta name="description" content="${escapeMarkup(description)}">\n    <link rel="canonical" href="${siteOrigin}${path}">${schema}`)
       .replace('<div id="root"></div>', () => `<div id="root" data-prerendered>${content}</div>`)
     await writeFile(join(dist, path === '/' ? 'index.html' : `${path.slice(1)}.html`), html)
   }
