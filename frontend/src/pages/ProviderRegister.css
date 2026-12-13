@@ -615,12 +615,13 @@
 
 .pr-footer__links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
 .pr-footer__links a,
 .pr-footer__links button {
-  color: #444;
+  color: #a49a8d;
   text-decoration: none;
   transition: color 0.2s;
   background: none;

@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 const pageLinks = {
   'All Services': '/services',
   'About Luxora': '/about',
+  'Become a provider': '/provider-register',
   Office: 'https://maps.app.goo.gl/jZdwk72amn72NpRp8',
 }
 
@@ -107,7 +108,7 @@ const Footer = () => {
     },
     {
       heading: 'Company',
-      links: ['About Luxora', 'About Us', 'Our Vision', 'Office', 'Contact'],
+      links: ['About Luxora', 'About Us', 'Our Vision', 'Become a provider', 'Office', 'Contact'],
     },
     {
       heading: 'Legal',

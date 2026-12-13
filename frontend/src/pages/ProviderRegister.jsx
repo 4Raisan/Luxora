@@ -345,10 +345,11 @@ const ProviderRegister = () => {
 
       {/* Page Title */}
       <div className="pr-title-wrap">
-        <h1 className="pr-title">Join the Elite Provider Network</h1>
+        <h1 className="pr-title">Become a Luxora service provider</h1>
         <p className="pr-subtitle">
-          Curating the world&apos;s finest services for the world&apos;s most discerning clientele.
-          Complete your profile to begin the verification process.
+          Independent providers and local businesses in Sri Lanka can apply for vehicle detailing, garden maintenance or pet grooming work.
+          Choose the services you offer and the areas you cover. Once Luxora verifies your application, you can receive bookings,
+          manage visits in your dashboard and earn a set amount for each completed job.
         </p>
       </div>
 
@@ -588,6 +589,9 @@ const ProviderRegister = () => {
         <span>LUXORA CONCIERGE</span>
         <span>© {new Date().getFullYear()} LUXORA CONCIERGE. ALL RIGHTS RESERVED.</span>
         <div className="pr-footer__links">
+          <a href="/about">About</a>
+          <a href="/services">Services</a>
+          <a href="/provider-register" aria-current="page">Provider registration</a>
           <button type="button" onClick={() => setActiveInfoModal('privacy')}>Privacy Policy</button>
           <button type="button" onClick={() => setActiveInfoModal('terms')}>Terms of Service</button>
         </div>
@@ -604,7 +608,7 @@ const ProviderRegister = () => {
             <div className="about-modal__content privacy-modal__content">
               {activeInfoModal === 'help' ? (
                 <>
-                  <p>Follow the four steps to apply as an elite Luxora service partner:</p>
+                  <p>Follow these four steps to apply as a Luxora service provider.</p>
                   <ul>
                     <li><strong>Personal Details &amp; KYC:</strong> Enter your legal name, NIC number, 10-digit Sri Lankan mobile number, and clear photos of your NIC (front &amp; back) plus a selfie.</li>
                     <li><strong>Business Info:</strong> Choose your primary service town and provide the registered business name and address.</li>
