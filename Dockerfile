@@ -27,9 +27,7 @@ RUN npm --prefix backend run prisma:generate
 COPY backend/ ./backend/
 COPY package.json ./
 
-# Ship the built SPA so the API container can serve it (see src/index.js
-# static-serve + SPA fallback). Local dev is unaffected: Vite serves the
-# frontend itself and this copy simply never exists outside the image.
+# Ship the built pages and assets so Express can serve them in production.
 COPY --from=frontend-build /app/frontend/dist ./frontend/dist
 
 EXPOSE 5000

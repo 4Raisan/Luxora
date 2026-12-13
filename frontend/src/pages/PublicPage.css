@@ -1,0 +1,42 @@
+.public-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  border-bottom: 1px solid #393124;
+}
+
+.public-page__header nav {
+  display: flex;
+  gap: clamp(1rem, 4vw, 2rem);
+}
+
+.public-page__header nav a,
+.public-page__action {
+  color: #e3bb73;
+  text-underline-offset: 0.25em;
+}
+
+.public-page__header nav a[aria-current='page'],
+.public-page__action {
+  text-decoration: underline;
+}
+
+.public-page {
+  max-width: 50rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 9vw, 7rem) 1.25rem;
+}
+
+.public-page h1,
+.public-page h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.15;
+}
+
+.public-page h1 { font-size: clamp(2.5rem, 7vw, 4.75rem); }
+.public-page h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); margin-top: 2.5rem; }
+.public-page p { margin: 1rem 0; max-width: 62ch; color: #ddd7cf; line-height: 1.75; }
+.public-page__action { display: inline-block; margin-top: 1rem; }

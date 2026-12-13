@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -14,10 +14,12 @@ import ScrollProgress from './components/ScrollProgress'
 import Footer from './components/Footer'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import { AboutPage, ServicesPage } from './pages/PublicPage'
 import ErrorBoundary from './components/ErrorBoundary'
 import RequireAuth from './components/RequireAuth'
 import CursorGlow from './components/CursorGlow'
 import { LuxoraChatbot } from './chatbot/components/LuxoraChatbot'
+import { accountPaths, publicPages } from './siteRoutes.mjs'
 import './App.css'
 
 const ProviderRegister = lazy(() => import('./pages/ProviderRegister'))
@@ -64,28 +66,28 @@ const ChatbotRouteGate = () => {
 function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <CursorGlow />
-        <div className="app">
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
-              <Route path="/provider-register" element={<ProviderRegister />} />
-              <Route path="/customer-dashboard" element={<RequireAuth allow={['CUSTOMER']}><ErrorBoundary><CustomerDashboard /></ErrorBoundary></RequireAuth>} />
-              <Route path="/customer-requests" element={<RequireAuth allow={['CUSTOMER']}><ErrorBoundary><CustomerCustomRequests /></ErrorBoundary></RequireAuth>} />
-              <Route path="/admin-dashboard" element={<RequireAuth allow={['ADMIN']}><ErrorBoundary><AdminDashboard /></ErrorBoundary></RequireAuth>} />
-              <Route path="/provider-dashboard" element={<RequireAuth allow={['PROVIDER']}><ErrorBoundary><ProviderDashboard /></ErrorBoundary></RequireAuth>} />
-              <Route path="/book-service" element={<RequireAuth allow={['CUSTOMER']}><ErrorBoundary><BookService /></ErrorBoundary></RequireAuth>} />
-              <Route path="/reviews" element={<RequireAuth allow={['CUSTOMER']}><ErrorBoundary><Reviews /></ErrorBoundary></RequireAuth>} />
-              <Route path="/reset-password" element={<ResetPassword />} />
-              <Route path="/verify-email" element={<VerifyEmail />} />
-            </Routes>
-          </Suspense>
-          <ChatbotRouteGate />
-        </div>
-      </BrowserRouter>
+      <CursorGlow />
+      <div className="app">
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path={publicPages.home.path} element={<HomePage />} />
+            <Route path={publicPages.about.path} element={<AboutPage />} />
+            <Route path={publicPages.services.path} element={<ServicesPage />} />
+            <Route path={publicPages.providerRegister.path} element={<ProviderRegister />} />
+            <Route path={accountPaths.login} element={<Login />} />
+            <Route path={accountPaths.signup} element={<Signup />} />
+            <Route path={accountPaths.customerDashboard} element={<RequireAuth allow={['CUSTOMER']}><ErrorBoundary><CustomerDashboard /></ErrorBoundary></RequireAuth>} />
+            <Route path={accountPaths.customerRequests} element={<RequireAuth allow={['CUSTOMER']}><ErrorBoundary><CustomerCustomRequests /></ErrorBoundary></RequireAuth>} />
+            <Route path={accountPaths.adminDashboard} element={<RequireAuth allow={['ADMIN']}><ErrorBoundary><AdminDashboard /></ErrorBoundary></RequireAuth>} />
+            <Route path={accountPaths.providerDashboard} element={<RequireAuth allow={['PROVIDER']}><ErrorBoundary><ProviderDashboard /></ErrorBoundary></RequireAuth>} />
+            <Route path={accountPaths.bookService} element={<RequireAuth allow={['CUSTOMER']}><ErrorBoundary><BookService /></ErrorBoundary></RequireAuth>} />
+            <Route path={accountPaths.reviews} element={<RequireAuth allow={['CUSTOMER']}><ErrorBoundary><Reviews /></ErrorBoundary></RequireAuth>} />
+            <Route path={accountPaths.resetPassword} element={<ResetPassword />} />
+            <Route path={accountPaths.verifyEmail} element={<VerifyEmail />} />
+          </Routes>
+        </Suspense>
+        <ChatbotRouteGate />
+      </div>
     </MotionConfig>
   )
 }

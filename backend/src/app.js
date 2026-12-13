@@ -136,14 +136,7 @@ export async function createApp({ service = 'all' } = {}) {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const frontendDist = path.resolve(__dirname, '../../frontend/dist');
   if (service === 'all' && fs.existsSync(path.join(frontendDist, 'index.html'))) {
-    app.use(express.static(frontendDist));
-    // SPA fallback: any non-API GET goes to index.html
-    app.use((req, res, next) => {
-      if (req.method === 'GET' && !req.path.startsWith('/api')) {
-        return res.sendFile(path.join(frontendDist, 'index.html'));
-      }
-      next();
-    });
+    app.use(express.static(frontendDist, { extensions: ['html'] }));
   }
 
   // Central error handler — maps Prisma errors to clean JSON responses

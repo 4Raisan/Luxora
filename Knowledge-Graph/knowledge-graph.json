@@ -6,12 +6,12 @@
     "branch": "main"
   },
   "stats": {
-    "totalNodes": 236,
+    "totalNodes": 237,
     "totalEdges": 611,
     "nodesByGroup": {
       "api": 115,
       "database": 36,
-      "frontend": 37,
+      "frontend": 38,
       "middleware": 4,
       "routes": 18,
       "service": 26
@@ -2214,6 +2214,17 @@
       "metadata": {},
       "source": {
         "path": "frontend/src/pages/ProviderRegister.jsx"
+      }
+    },
+    {
+      "id": "frontend:PublicPage",
+      "label": "PublicPage.jsx",
+      "type": "FrontendPage",
+      "group": "frontend",
+      "file": "frontend/src/pages/PublicPage.jsx",
+      "metadata": {},
+      "source": {
+        "path": "frontend/src/pages/PublicPage.jsx"
       }
     },
     {

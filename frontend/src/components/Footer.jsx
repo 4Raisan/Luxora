@@ -5,6 +5,12 @@ import './Footer.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const pageLinks = {
+  'All Services': '/services',
+  'About Luxora': '/about',
+  Office: 'https://maps.app.goo.gl/jZdwk72amn72NpRp8',
+}
+
 const Footer = () => {
   const year = new Date().getFullYear()
   const footerRef = useRef(null)
@@ -97,11 +103,11 @@ const Footer = () => {
   const columns = [
     {
       heading: 'Services',
-      links: ['Auto Care', 'Garden Care', 'Pet Care', 'Combo Packages'],
+      links: ['All Services', 'Auto Care', 'Garden Care', 'Pet Care', 'Combo Packages'],
     },
     {
       heading: 'Company',
-      links: ['About Us', 'Our Vision', 'Office', 'Contact'],
+      links: ['About Luxora', 'About Us', 'Our Vision', 'Office', 'Contact'],
     },
     {
       heading: 'Legal',
@@ -202,7 +208,7 @@ const Footer = () => {
                 {col.links.map((link) => (
                   <li key={link}>
                     <a
-                      href={link === 'Office' ? 'https://maps.app.goo.gl/jZdwk72amn72NpRp8' : '#'}
+                      href={pageLinks[link] || '#'}
                       target={link === 'Office' ? '_blank' : undefined}
                       rel={link === 'Office' ? 'noopener noreferrer' : undefined}
                       className="footer__link"
