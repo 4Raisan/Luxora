@@ -211,8 +211,8 @@ const Services = () => {
                 Uncompromising Excellence{' '}<br />in Every Detail
               </h2>
               <p className="services__subtitle">
-                From estate management to personal concierge, every service is meticulously
-                crafted to exceed the expectations of the world&apos;s most discerning clients.
+                Select a service, enter your town and choose a time at least four hours ahead.
+                Luxora looks for an approved provider who serves your area, and you can track the booking in your account.
               </p>
             </div>
 

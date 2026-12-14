@@ -209,8 +209,8 @@ const Hero = () => {
           </h1>
 
           <p className="hero__subtitle">
-            Bespoke concierge services for the world&apos;s most discerning homeowners.
-            Seamless, invisible, and utterly exceptional.
+            Book vehicle detailing, garden maintenance or pet grooming at home in Sri Lanka.
+            Choose a plan and pick a time that works for your household.
           </p>
 
           <div className="hero__actions">
